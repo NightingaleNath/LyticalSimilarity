@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center">
+
+
+    <Button
+        android:id="@+id/card_old_verify"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Old Verification"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Attendance Admin"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="40dp"/>
+
+    <Button
+        android:id="@+id/card_manage_staff"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Manage Staff List"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/card_attendance"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Start Attendance Mode"
+        android:textSize="18sp"
+        android:backgroundTint="#009688"/>
+
+</LinearLayout>

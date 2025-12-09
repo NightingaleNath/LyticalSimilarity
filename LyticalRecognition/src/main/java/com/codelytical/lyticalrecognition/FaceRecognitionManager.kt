@@ -2,8 +2,7 @@ package com.codelytical.lyticalrecognition
 
 import android.content.Context
 import android.graphics.Bitmap
-import com.codelytical.lyticalrecognition.faceantispoofing.FaceAntiSpoofing
-import com.codelytical.lyticalrecognition.mobilefacenet.MobileFaceNet
+import com.codelytical.lyticalrecognition.mobilefacenet.MobileFaceNetArcFace
 import com.codelytical.lyticalrecognition.model.AntiSpoofingResult
 import com.codelytical.lyticalrecognition.model.FaceMatchResult
 import com.codelytical.lyticalrecognition.model.NamedFace
@@ -54,7 +53,7 @@ class FaceRecognitionManager(context: Context) {
         }
 
         return mostSimilarFace?.let {
-            FaceMatchResult(highestSimilarityScore, highestSimilarityScore > MobileFaceNet.THRESHOLD, it.name)
+            FaceMatchResult(highestSimilarityScore, highestSimilarityScore > MobileFaceNetArcFace.THRESHOLD, it.name)
         }
     }
 
@@ -78,4 +77,29 @@ class FaceRecognitionManager(context: Context) {
         }
 
     }
+
+	fun generateFaceTemplate(bitmap: Bitmap): FloatArray? {
+		// Step 1: Try to crop
+		val cropResult = faceDetector.cropFace(bitmap)
+
+		if (cropResult == null) {
+			android.util.Log.e("FaceDebug", "Step 1 Failed: FaceDetector returned null (No face found in image)")
+			return null
+		}
+
+		// Step 2: Try to generate template
+		val template = faceComparator.getFaceTemplate(cropResult.croppedBitmap)
+
+		if (template == null) {
+			android.util.Log.e("FaceDebug", "Step 2 Failed: FaceComparator returned null (Model error)")
+		} else {
+			android.util.Log.d("FaceDebug", "Success: Template generated. Size: ${template.size}")
+		}
+
+		return template
+	}
+
+	fun compareTemplates(t1: FloatArray, t2: FloatArray): Float {
+		return faceComparator.compareStoredTemplates(t1, t2)
+	}
 }

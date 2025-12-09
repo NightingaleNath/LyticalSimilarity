@@ -30,7 +30,8 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="10dp"
-            android:scaleType="fitCenter"/>
+            android:scaleType="fitCenter"
+            android:background="#EEE"/>
 
         <ImageButton
             android:id="@+id/image_button2"
@@ -38,9 +39,9 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_margin="10dp"
-            android:scaleType="fitCenter"/>
+            android:scaleType="fitCenter"
+            android:background="#EEE"/>
     </LinearLayout>
-
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -49,31 +50,36 @@
         android:layout_gravity="center_horizontal">
 
         <Button
-            android:id="@+id/crop_btn"
+            android:id="@+id/recognize_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:layout_gravity="center_horizontal"
-            android:text="Face Detection"/>
+            android:layout_margin="5dp"
+            android:text="Recognition"/>
 
         <Button
             android:id="@+id/btnCapture"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:layout_gravity="center_horizontal"
+            android:layout_margin="5dp"
             android:text="Capture"/>
 
         <Button
-            android:id="@+id/compare_btn"
+            android:id="@+id/liveness_btn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:layout_gravity="center_horizontal"
-            android:text="Face comparison"/>
+            android:layout_margin="5dp"
+            android:text="Liveness"/>
 
     </LinearLayout>
 
+    <Button
+        android:id="@+id/btn_template_test"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#FF6200EE"
+        android:text="TEST TEMPLATE FLOW (Option A/C)"/>
 
     <TextView
         android:id="@+id/result_text_view"
@@ -88,7 +94,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text=""
-        android:layout_marginBottom="50dp"
+        android:layout_marginBottom="20dp"
         android:layout_gravity="center_horizontal"/>
 
 </LinearLayout>

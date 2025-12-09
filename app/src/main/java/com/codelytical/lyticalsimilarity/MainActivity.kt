@@ -26,6 +26,7 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.codelytical.lyticalrecognition.FaceRecognitionManager
+import com.codelytical.lyticalrecognition.mobilefacenet.MobileFaceNetArcFace
 import com.codelytical.lyticalrecognition.model.NamedFace
 import com.codelytical.lyticalrecognition.utils.drawableToBitmap
 import com.codelytical.lyticalsimilarity.databinding.ActivityMainBinding
@@ -41,6 +42,8 @@ class MainActivity : AppCompatActivity() {
     private var bitmap2: Bitmap? = null
 
     private lateinit var imageCapture: ImageCapture
+
+	private var databaseTemplate: FloatArray? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,9 +65,13 @@ class MainActivity : AppCompatActivity() {
             openGallery(2)
         }
 
-        binding.cropBtn.setOnClickListener {
+        binding.recognizeBtn.setOnClickListener {
             bitmap1?.let { it1 -> bitmap2?.let { it2 -> compareFaces(it1, it2) } }
         }
+
+		binding.btnTemplateTest.setOnClickListener {
+			performTemplateComparison()
+		}
 
         val facesList = listOf(
             NamedFace("na", drawableToBitmap(this, R.drawable.na)),
@@ -77,7 +84,7 @@ class MainActivity : AppCompatActivity() {
             takePhoto()
         }
 
-        binding.compareBtn.setOnClickListener {
+        binding.livenessBtn.setOnClickListener {
 //            val mostSimilarFaceResult =
 //                bitmap1?.let { targetBitmap -> faceRecognitionManager.findMostSimilarFace(targetBitmap, facesList) }
 //
@@ -104,6 +111,48 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
+
+	private fun performTemplateComparison() {
+		if (bitmap1 == null) {
+			Toast.makeText(this, "Please browse Image 1 (Simulating DB)", Toast.LENGTH_SHORT).show()
+			return
+		}
+		if (bitmap2 == null) {
+			Toast.makeText(this, "Please Capture Image 2 (Simulating Live)", Toast.LENGTH_SHORT).show()
+			return
+		}
+
+		binding.resultTextView.text = "Generating Templates..."
+
+		// Step 1: Generate Template for Image 1 (The "DB" Image)
+		// In the real app, this step happened months ago. We just fetch the float[]
+		val dbTemplate = faceRecognitionManager.generateFaceTemplate(bitmap1!!)
+
+		// Step 2: Generate Template for Image 2 (The "Live" Image)
+		// This happens instantly on the device
+		val liveTemplate = faceRecognitionManager.generateFaceTemplate(bitmap2!!)
+
+		if (dbTemplate != null && liveTemplate != null) {
+			// Step 3: Compare the arrays directly
+			val similarity = faceRecognitionManager.compareTemplates(dbTemplate, liveTemplate)
+			val isMatch = similarity > MobileFaceNetArcFace.THRESHOLD
+
+			val resultText = if (isMatch) {
+				"MATCH SUCCESS!\nSimilarity: $similarity"
+			} else {
+				"NO MATCH.\nSimilarity: $similarity"
+			}
+
+			binding.resultTextView.text = resultText
+
+			// Visual feedback
+			if(isMatch) binding.resultTextView.setTextColor(getColor(android.R.color.holo_green_dark))
+			else binding.resultTextView.setTextColor(getColor(android.R.color.holo_red_dark))
+
+		} else {
+			binding.resultTextView.text = "Error: Could not detect faces to generate templates."
+		}
+	}
 
     private fun checkForSpoofing(bitmap: Bitmap) {
         val result = faceRecognitionManager.checkForSpoofing(bitmap)
@@ -204,7 +253,7 @@ class MainActivity : AppCompatActivity() {
             val preview = Preview.Builder()
                 .build()
                 .also {
-                    it.setSurfaceProvider(binding.viewFinder.surfaceProvider)
+                    it.surfaceProvider = binding.viewFinder.surfaceProvider
                 }
 
             imageCapture = ImageCapture.Builder().build()

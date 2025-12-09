@@ -14,7 +14,7 @@ class FaceDetector(private val context: Context) {
 
     fun cropFace(bitmap: Bitmap): CropResult? {
         return try {
-            var bitmapTemp = bitmap.copy(bitmap.config, false)
+            var bitmapTemp = bitmap.copy(bitmap.config!!, false)
             val start = System.currentTimeMillis()
             var boxes = mtcnn!!.detectFaces(bitmapTemp, bitmapTemp.width / 5)
             if (boxes.isEmpty()) {
